@@ -14,7 +14,7 @@ graph TD
   RABBITMQ --> FAULT[Fault Detection Agent]
   RABBITMQ --> OCCUPANCY[Occupancy Detection Agent]
   SUBSCRIBER --> TIMESCALEDB[TimescaleDB]
-  FAULT --> SUPABASE[Supabase (room_states)]
+  FAULT --> SUPABASE["Supabase room_states"]
   OCCUPANCY --> SUPABASE
   SUPABASE --> DASHBOARD[React Dashboard]
 ```
