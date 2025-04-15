@@ -1,6 +1,6 @@
 # 🚀 Deployment Guide
 
-Run everything with Docker Compose.
+This guide explains how to clone the repository and run the entire system using Docker Compose.
 
 ---
 
@@ -8,20 +8,35 @@ Run everything with Docker Compose.
 
 - Docker
 - Docker Compose
-- Supabase account
+- Supabase account (cloud-hosted)
 
 ---
 
-## 🔧 Build and Run
+## 📥 Step 1: Clone the Repository
 
 ```bash
-cd docker-setup
-docker-compose up -d --build
+git clone https://github.com/<your-username>/hotelSensorsManagement_AI-IoT.git
+cd hotelSensorsManagement_AI-IoT/docker-setup
 ```
 
 ---
 
-## 🧼 Shut Down
+## 🏗️ Step 2: Build and Run All Services
+
+```bash
+docker-compose up -d --build
+```
+
+This will start all core services:
+- RabbitMQ + Management UI
+- TimescaleDB
+- Python agents (fault, occupancy, publisher, subscriber)
+- Supabase updater
+- React dashboard via NGINX
+
+---
+
+## 🧼 Step 3: Shut Down the System
 
 ```bash
 docker-compose down
@@ -29,10 +44,10 @@ docker-compose down
 
 ---
 
-## ✅ Services Launched
+## 🌐 Access Points
 
-- RabbitMQ (15672 UI)
-- TimescaleDB
-- Supabase Updater
-- Sensors Publisher
-- Dashboard on [http://localhost:3000](http://localhost:3000)
+| Service          | URL                                 |
+|------------------|--------------------------------------|
+| React Dashboard  | [http://localhost:3000](http://localhost:3000) |
+| RabbitMQ UI      | [http://localhost:15672](http://localhost:15672) |
+| Supabase Studio  | [https://app.supabase.com](https://app.supabase.com) |
