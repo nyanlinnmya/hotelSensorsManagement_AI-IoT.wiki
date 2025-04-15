@@ -67,9 +67,7 @@ graph TD
   MQ --> FAULT
   MQ --> OCC
 
-  SUB --> TSDB
   FAULT --> TSDB
-  OCC --> TSDB
   UPDATER --> SUPA
 
   FAULT --> UPDATER
