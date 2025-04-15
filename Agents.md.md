@@ -42,3 +42,27 @@ Each service is an independent Python process running in Docker, communicating v
 - Uses CO₂ slope + presence state to infer occupancy
 - Updates Supabase with:
   - `room_id`
+  - `is_occupied = True/False`
+  - `datapoint = co2/presence_state`
+
+---
+
+## 🟣 Supabase Updater Agent
+
+- Subscribes to:
+  - `fault_exchange`
+  - `occupancy_exchange`
+- Updates:
+  - `room_states`: Realtime view of fault/occupancy status
+  - `room_sensors`: Latest values for each room
+- Designed for dashboard integration
+
+---
+
+## ⚙️ RabbitMQ Setup Script
+
+- `setup_rabbitmq.py` runs once
+- Declares:
+  - Exchanges (`sensor_data_exchange`, etc.)
+  - Queues (one per room or topic)
+  - Bindings based on `config.py`
