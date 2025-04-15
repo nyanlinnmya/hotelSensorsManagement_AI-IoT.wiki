@@ -76,6 +76,7 @@ graph TD
   OCC --> UPDATER
 
   SUPA --> DASH
+```
 
 ## 💡 Benefits of This Architecture
 
