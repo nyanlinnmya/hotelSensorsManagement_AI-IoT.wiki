@@ -8,12 +8,12 @@ This page documents how data flows through the system, from simulated sensor dat
 
 ```mermaid
 graph TD
-  SENSORS[Sensor Simulator (IAQ, Power, Presence)] --> PUBLISHER[Sensor Publisher]
-  PUBLISHER --> RABBITMQ[RabbitMQ Exchange (sensor_data)]
+  SENSORS[Sensor Simulator] --> PUBLISHER[Sensor Publisher]
+  PUBLISHER --> RABBITMQ[RabbitMQ Exchange]
   RABBITMQ --> SUBSCRIBER[Sensor Subscriber]
   RABBITMQ --> FAULT[Fault Detection Agent]
   RABBITMQ --> OCCUPANCY[Occupancy Detection Agent]
-  SUBSCRIBER --> TIMESCALEDB[TimescaleDB (raw_data)]
+  SUBSCRIBER --> TIMESCALEDB[TimescaleDB]
   FAULT --> SUPABASE[Supabase (room_states)]
   OCCUPANCY --> SUPABASE
   SUPABASE --> DASHBOARD[React Dashboard]
